@@ -139,7 +139,7 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 @media(min-aspect-ratio:21/10) and (min-width:1100px){.scenes img:nth-child(n){object-position:50% 25%}}
 
 /* Director introduction and honours */
-:root{--honours-height:clamp(154px,14.2vw,264px)}
+:root{--honours-height:clamp(190px,16.4vw,318px)}
 .hero{height:calc(100svh - var(--honours-height));min-height:510px}
 .hero .scenes img{object-position:49% 22%}
 .hero .scenes img:nth-child(2),.hero .scenes img:nth-child(4){object-position:33% 15%}
@@ -156,19 +156,21 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
  --gap:3.75vw;
  display:grid;grid-template-columns:1.04fr 1.11fr 1fr .93fr .92fr;gap:var(--gap);
  align-content:center;min-height:calc(var(--honours-height) - 2px);
- margin:0;padding:1.25rem 3.1vw;list-style:none;overflow-x:auto;
+ margin:0;padding:1rem 3.1vw;list-style:none;overflow-x:auto;
  scrollbar-width:thin;scrollbar-color:#9696a5 #0b0b13;overscroll-behavior-x:contain
 }
 .prizes:focus-visible{outline:1px solid #aaa;outline-offset:-2px}
 .prizes li{
  min-width:0;position:relative;text-align:left;display:grid;
- grid-template-rows:auto 1fr auto;row-gap:clamp(9px,1vw,20px);padding:.25rem 0
+ grid-template-rows:auto 1fr auto auto;row-gap:clamp(7px,.69vw,14px);padding:.15rem 0
 }
 .prizes li+li::before{content:"";position:absolute;inset:0 auto 0 calc(var(--gap)/-2);width:1px;background:#ffffff45}
 .prizes .result{display:flex;align-items:center;font-size:clamp(.85rem,1.31vw,1.55rem);line-height:1.2;color:#dedde3}
 .prizes time{border-left:1px solid currentColor;padding-left:.57em;margin-left:.57em;line-height:1}
-.prizes strong{font:400 clamp(1.5rem,2.44vw,2.95rem)/1.06 var(--serif);letter-spacing:-.018em;white-space:pre-line}
-.prizes .venue{font-size:clamp(.78rem,1.18vw,1.42rem);line-height:1.25;letter-spacing:-.012em;color:#cccbd3}
+.prizes strong{font:400 clamp(1.5rem,2.22vw,2.7rem)/1.06 var(--serif);letter-spacing:-.018em;white-space:pre-line}
+.prizes .venue,.prizes .piece{font-size:clamp(.78rem,1.14vw,1.38rem);line-height:1.25;letter-spacing:-.012em;color:#c1bfca}
+.prizes .piece{display:grid;gap:.22em;padding-top:.28em}
+.prizes .piece span:first-child{color:#f3f1ed;font-size:1.13em}
 @media(max-width:1099px){
  .prizes{
   --gap:2.5rem;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:13.6rem;
@@ -177,7 +179,7 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
  .prizes li{scroll-snap-align:start}
  .prizes .result{font-size:.92rem}
  .prizes strong{font-size:1.75rem}
- .prizes .venue{font-size:.875rem}
+ .prizes .venue,.prizes .piece{font-size:.875rem}
 }
 @media(min-width:761px) and (max-aspect-ratio:6/5) {
 .hero{min-height:670px;max-height:116vw}.intro{top:24%}.intro h1{font-size:8.8vw}
@@ -186,7 +188,7 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 .school{margin-top:1rem}
 }
 @media(max-width:760px){
-:root{--honours-height:158px}
+:root{--honours-height:200px}
 .hero{min-height:610px;height:calc(100svh - var(--honours-height))}
 .intro{top:clamp(82px,12.5%,165px);transform:none}
 .intro h1{font-size:min(11.45vw,7.3svh);line-height:1.06}
@@ -277,26 +279,46 @@ article .second-title:has(+.project-credit){margin-bottom:.72em}
   <div class="result"><span data-en="Finalist">Финалист</span><time>2026</time></div>
   <strong data-en="Word. Stage.&#10;Sirius">Слово. Сцена.&#10;Сириус</strong>
   <span class="venue" data-en="Theatre lab">Театральная лаборатория</span>
+  <div class="piece">
+    <span data-en="Poor Erast">«Бедный Эраст»</span>
+    <span data-en="after N. Karamzin">по Н. Карамзину</span>
+  </div>
 </li>
 <li>
   <div class="result"><span data-en="Finalist">Финалист</span><time>2025</time></div>
   <strong data-en="Theatre. Music.&#10;Sketch">Театр. Музыка.&#10;Эскиз</strong>
   <span class="venue" data-en="Altai Music Theatre, Barnaul">Алтайский музтеатр, Барнаул</span>
+  <div class="piece">
+    <span data-en="Sweet Berry">«Сладкая ягода»</span>
+    <span data-en="after V. Shukshin">по В. Шукшину</span>
+  </div>
 </li>
 <li>
   <div class="result"><span data-en="Finalist">Финалист</span><time>2025</time></div>
   <strong data-en="Alexander&#10;Petrov’s Lab">Лаборатория&#10;А. Петрова</strong>
   <span class="venue" data-en="St Petersburg">Санкт-Петербург</span>
+  <div class="piece">
+    <span data-en="The Portrait · Opera">Опера «Портрет»</span>
+    <span data-en="M. Weinberg, after N. Gogol">М. Вайнберг · по Н. Гоголю</span>
+  </div>
 </li>
 <li>
   <div class="result"><span data-en="Finalist">Финалист</span><time>2025</time></div>
-  <strong data-en="Small&#10;Form">Малая&#10;форма</strong>
+  <strong data-en="GITIS.&#10;Small Form">ГИТИС.&#10;Малая форма</strong>
   <span class="venue" data-en="Competition">Конкурс</span>
+  <div class="piece">
+    <span data-en="The Fall">«Грехопадение»</span>
+    <span data-en="D. Kharms">Д. Хармс</span>
+  </div>
 </li>
 <li>
   <div class="result"><span data-en="Semifinalist">Полуфиналист</span><time>2024</time></div>
   <strong data-en="Opera Call">Opera Call</strong>
   <span class="venue" data-en="Zaryadye Hall">Зарядье</span>
+  <div class="piece">
+    <span data-en="Iolanta">«Иоланта»</span>
+    <span data-en="P. Tchaikovsky">П. Чайковский</span>
+  </div>
 </li>
 </ul>
 </aside>
@@ -389,9 +411,9 @@ function spring(){
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const projects=[
 [['Бедный Эраст','Poor Erast'],['Трагикомедия · Сириус, 2026','Tragicomedy · Sirius, 2026'],['Эраст состарился. Лиза — нет.','Erast has grown old. Liza hasn’t.'],'hands.jpg'],
-[['Сладкая ягода','Sweet Berry'],['Сценический отрывок','Stage excerpt'],['Режиссёр — Григорий Якушев','Directed by Grigory Yakushev'],''],
+[['Сладкая ягода','Sweet Berry'],['Сценический отрывок','Stage excerpt'],['По произведению Василия Шукшина.','Based on a work by Vasily Shukshin.'],''],
 [['Дары весны','The Gifts of Spring'],['Оперная сказка · Дом Скрябина, 2025','An operatic fairy tale · Scriabin House, 2025'],['Родители знают, что у их дочери музыкальный дар. Именно это их и тревожит.','Her parents know she has a gift for music. That’s exactly what worries them.'],'spring-07.jpg','d/bwddJoK-AOu1qg'],
-[['К нам едет режиссёр','A Director Is Coming to Town'],['ГИТИС · 2025','GITIS · 2025'],['Выпускной спектакль мастерской Георгия Исаакяна. Григорий Якушев — соавтор и сорежиссёр спектакля.','Graduation production by Georgy Isaakyan’s studio at GITIS. Co-written and co-directed by Grigory Yakushev.'],'director.jpg','i/iisCquZLkpkt4g']
+[['К нам едет режиссёр','A Director Is Coming to Town'],['ГИТИС · 2025','GITIS · 2025'],['Выпускной спектакль мастерской Георгия Исаакяна.','Graduation production by Georgy Isaakyan’s studio at GITIS.'],'director.jpg','i/iisCquZLkpkt4g']
 ];
 const types=[['Все','All'],['Опера','Opera'],['Оперетта','Operetta'],['Мюзикл','Musical'],['Драма','Drama']];
 const works=[
@@ -433,6 +455,8 @@ function projectCredit(i){
   'режиссёр и автор инсценировки по повести Николая Карамзина «Бедная Лиза»',
   'director and author of the stage adaptation of Nikolai Karamzin’s novella <i>Poor Liza</i>'
  );
+ if(i===1)role=t('режиссёр','director');
+ if(i===3)role=t('автор идеи и сорежиссёр','creator of the original concept and co-director');
  if(i===2)role=t(
   'режиссёр, автор идеи и редактор сквозного либретто',
   'director, creator of the original concept and editor of the libretto linking all six operas'
