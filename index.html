@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#16131c"><meta name="description" content="Григорий Якушев, режиссёр музыкального театра. Постановки, фотографии и архив видеозаписей.">
-<title>Григорий Якушев — режиссёр музыкального театра</title>
+<meta name="theme-color" content="#16131c"><meta name="description" content="Григорий Якушев, режиссёр оперы и драмы. Постановки, фотографии и архив видеозаписей.">
+<title>Григорий Якушев — режиссёр оперы и драмы</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2Y3ZjVmMCIgZD0iTTEgNGgzM3YxMGgtMUMzMiA3IDMwIDYgMjQgNmgtMTF2MzBxMCA2IDYgNnYxSDF2LTFxNiAwIDYtNlYxMXEwLTYtNi02em02MSAwdjFxLTYgMC02IDZ2MjVxMCA2IDYgNnYxSDQ0di0xcTYgMCA2LTZWMjVoLTVjLTQgMC01IDQtOSAxMHMtNiA4LTE0IDh2LTFjNC0xIDYtNSA5LTEwczUtNyA5LThjLTYtMS0xMS00LTExLTEwQzI5IDggMzUgNCA0NCA0ek01MCA2aC02cS05IDAtOSA4LjVjMCA2LjUgNCA4LjUgMTAgOC41aDV6Ii8+PC9zdmc+Cg=="><style>:root{--pad:5vw;--paper:#f3f1ed;--ink:#131215;--line:#ffffff42;--serif:'Times New Roman',Times,'Liberation Serif',serif;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:0}
 *{box-sizing:border-box}
 body,h1,h2,p,figure,dl,dd,h3{margin:0}body{background:var(--ink);color:var(--paper);font:1rem/1.45 'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -137,6 +137,64 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 @media(max-width:760px){.hero .controls,.caption .reel{flex-shrink:0}.caption small{display:block;line-height:1.3}.caption strong{white-space:nowrap}body:has(.topbar.open){overflow:hidden}.topbar.open nav{overflow-y:auto}.record strong{overflow-wrap:anywhere}}
 @media(min-width:761px) and (max-aspect-ratio:6/5){.intro{top:26%}.scenes img:nth-child(n){height:72%;mask-image:linear-gradient(transparent,black 21%);object-position:55% center}.scenes img:nth-child(2){height:64%;object-position:28% center;mask-image:linear-gradient(transparent,black 11%)}}
 @media(min-aspect-ratio:21/10) and (min-width:1100px){.scenes img:nth-child(n){object-position:50% 25%}}
+
+/* Director introduction and festival laurels */
+:root{--honours-height:clamp(170px,13.7vw,240px)}
+.hero{height:calc(100svh - var(--honours-height));min-height:510px}
+.hero .scenes img{object-position:49% 22%}
+.hero .scenes img:nth-child(2),.hero .scenes img:nth-child(4){object-position:33% 15%}
+.hero .scenes img:nth-child(3){object-position:42% 42%}
+.intro{top:49%;color:#fffefa}
+.intro h1{font-size:min(6.15vw,11.4svh);line-height:1.04;white-space:nowrap;letter-spacing:-.055em}
+.intro h1 span,.intro h1 em{display:inline;padding:0}
+.field{display:flex;align-items:center;gap:1em;font-size:clamp(.89rem,1.14vw,1.5rem);text-transform:uppercase;letter-spacing:.13em;margin-top:1.1rem}
+.field i{width:3.1em;background:currentColor;height:1px}
+.school{font-size:clamp(1.05rem,1.49vw,2rem);line-height:1.46;letter-spacing:-.017em;color:#e0e0e7;margin-top:clamp(1.45rem,3.8vh,3rem)}
+.hero .gallerybar{bottom:clamp(23px,3.7vh,65px)}
+.honours{background:#0b0b13;color:#edeae4;border-block:1px solid #ffffff20}
+.prizes{display:flex;justify-content:space-between;align-items:stretch;gap:1.25vw;margin:0 auto;padding:0 3.2vw;list-style:none;min-height:calc(var(--honours-height) - 2px);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#9696a5 #0b0b13;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.prizes:focus-visible{outline:1px solid #aaa;outline-offset:-2px}
+.prizes li{flex:1 0 0;display:grid;place-items:center;position:relative;text-align:center;padding:1.2rem 0;scroll-snap-align:center;min-width:0}
+.prizes li>div{width:76%;display:flex;flex-direction:column;align-items:center;line-height:1.14;gap:5px}
+.bough{position:absolute;width:18%;max-height:85%;color:#ded9cc;left:0;pointer-events:none}
+.bough:last-child{left:auto;right:0;transform:scaleX(-1)}
+.rank{font-size:clamp(.76rem,.92vw,1.25rem);letter-spacing:.12em;text-transform:uppercase;font-weight:500;line-height:1.24}
+.prizes strong{font:400 clamp(1.16rem,1.57vw,2.1rem)/1.01 var(--serif);letter-spacing:-.03em;text-wrap:balance;max-width:95%}
+.venue{font-size:clamp(.8rem,.97vw,1.35rem);line-height:1.16;max-width:89%;text-wrap:balance;letter-spacing:-.01em;color:#cccbd3}
+.prizes time{font:italic clamp(1.03rem,1.35vw,1.75rem)/1 var(--serif)}
+@media(max-width:1199px){
+.prizes{gap:20px;padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.prizes li{flex:1 0 235px}
+}
+@media(min-width:761px) and (max-aspect-ratio:6/5) {
+.hero{min-height:670px;max-height:116vw}.intro{top:24%}.intro h1{font-size:8.8vw}
+.hero .scenes img:nth-child(n){height:66%;object-position:55% center}
+.hero .scenes img:nth-child(2),.hero .scenes img:nth-child(4){height:59%;object-position:28% center}
+.school{margin-top:1rem}
+}
+@media(max-width:760px){
+:root{--honours-height:158px}
+.hero{min-height:610px;height:calc(100svh - 135px)}
+.intro{top:clamp(82px,12.5%,165px);transform:none}
+.intro h1{font-size:min(11.45vw,7.3svh);line-height:1.06}
+.field{font-size:clamp(.77rem,3.1vw,.92rem);gap:.8em;margin-top:12px;letter-spacing:.1em}
+.field i{width:2em}
+.school{font-size:clamp(.98rem,3.8vw,1.25rem);margin-top:16px;line-height:1.38}
+.hero .scenes img:nth-child(n){height:64%;object-position:62% 50%}
+.hero .scenes img:nth-child(2){height:58%;object-position:35% center}
+.hero .scenes img:nth-child(3){object-position:55% 50%}
+.hero .scenes img:nth-child(4){object-position:32% center}
+.prizes li{flex:0 0 min(68vw,258px);padding:16px 0}
+.prizes{gap:22px}
+.hero .gallerybar{bottom:22px}
+}
+@media(max-height:500px) and (orientation:landscape){
+.hero{height:100svh;min-height:390px}
+.intro{top:24%;transform:none}.intro h1{font-size:6.1vw}
+.school{font-size:.92rem;margin-top:16px}.field{font-size:.74rem;margin-top:8px}
+.hero .scenes img:nth-child(n){height:100%;object-position:45% 28%}
+.hero .gallerybar{bottom:12px}
+}
 </style>
 
 </head>
@@ -153,18 +211,51 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 <button class="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="Меню / Menu"><i></i><i></i></button>
 </div>
 <div class="intro">
-<h1><span data-en="Grigory">Григорий</span><em data-en="Yakushev">Якушев</em></h1>
-<p data-en="Music theatre director">Режиссёр музыкального театра</p></div>
+<h1><span data-en="Grigory">Григорий</span> <em data-en="Yakushev">Якушев</em></h1>
+<div class="field"><span data-en="Director">Режиссёр</span><i></i><span data-en="Opera · Drama">Опера · Драма</span></div>
+<div class="school"><div data-en="GITIS, Class of 2027">ГИТИС, выпуск 2027</div><div data-en="Georgy Isaakyan’s studio">Мастерская Георгия Исаакяна</div></div>
+</div>
 <div class="gallerybar">
 <a class="caption" href="https://www.youtube.com/watch?v=5qjtkCovw8I" target="_blank" rel="noopener">
 <span class="ring reel"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M7.5 4.5 20 12 7.5 19.5Z" fill="currentColor" stroke="none"/></svg></span>
-<span><strong data-en="Poor Erast">Бедный Эраст</strong><small data-en="Watch excerpt · 13:54">Смотреть отрывок · 13:54</small></span></a>
+<span><strong data-en="Poor Erast">Бедный Эраст</strong><small data-en="Video · 13:54">Видео · 13:54</small></span></a>
 <div class="controls"><button id="expand" aria-label="Открыть галерею / Open gallery"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button><div class="count" aria-live="polite"><span>01</span><div class="track"><i></i></div>04</div>
 <button class="ring prev" aria-label="Предыдущий кадр / Previous photo"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
 <button class="ring next" aria-label="Следующий кадр / Next photo"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
 </div></div>
 </header>
 <main>
+<aside class="honours" aria-label="Лаборатории / Theatre labs"><svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<path id="blade" d="M0 0C-3-5-3.8-11 0-19C.6-15 5-10 0 0Z"/>
+<g id="branch" fill="currentColor">
+<path d="M41 128 Q-9 68 35 10" fill="none" stroke="currentColor" stroke-width="1.15"/>
+<use href="#blade" transform="translate(37.06 123.08) rotate(-73.27) scale(1.05)"/>
+<use href="#blade" transform="translate(33.94 118.89) rotate(-0.21) scale(1.04)"/>
+<use href="#blade" transform="translate(29.21 111.84) rotate(-66.91) scale(1.02)"/>
+<use href="#blade" transform="translate(26.72 107.66) rotate(4.95) scale(1.01)"/>
+<use href="#blade" transform="translate(23.03 100.62) rotate(-59.73) scale(0.98)"/>
+<use href="#blade" transform="translate(21.15 96.46) rotate(10.94) scale(0.97)"/>
+<use href="#blade" transform="translate(18.51 89.45) rotate(-51.72) scale(0.95)"/>
+<use href="#blade" transform="translate(17.25 85.30) rotate(17.72) scale(0.93)"/>
+<use href="#blade" transform="translate(15.65 78.31) rotate(-43.01) scale(0.91)"/>
+<use href="#blade" transform="translate(15.00 74.17) rotate(25.14) scale(0.90)"/>
+<use href="#blade" transform="translate(14.45 67.20) rotate(-33.82) scale(0.88)"/>
+<use href="#blade" transform="translate(14.42 63.08) rotate(32.92) scale(0.86)"/>
+<use href="#blade" transform="translate(14.91 56.13) rotate(-24.49) scale(0.84)"/>
+<use href="#blade" transform="translate(15.50 52.02) rotate(40.70) scale(0.83)"/>
+<use href="#blade" transform="translate(17.03 45.10) rotate(-15.40) scale(0.80)"/>
+<use href="#blade" transform="translate(18.24 41.00) rotate(48.11) scale(0.79)"/>
+<use href="#blade" transform="translate(20.81 34.10) rotate(-6.87) scale(0.77)"/>
+<use href="#blade" transform="translate(22.64 30.01) rotate(54.88) scale(0.76)"/>
+<use href="#blade" transform="translate(26.26 23.13) rotate(0.92) scale(0.73)"/>
+<use href="#blade" transform="translate(28.71 19.06) rotate(60.86) scale(0.72)"/>
+<use href="#blade" transform="translate(30 17) rotate(34) scale(.8 .95)"/></g></defs></svg><ul class="prizes" tabindex="0">
+<li><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg><div><span class="rank" data-en="Finalist">Финалист</span><strong data-en="Word. Stage. Sirius">Слово. Сцена. Сириус</strong><span class="venue" data-en="Theatre lab">Театральная лаборатория</span><time>2026</time></div><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg></li>
+<li><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg><div><span class="rank" data-en="Finalist">Финалист</span><strong data-en="Theatre. Music. Sketch">Театр. Музыка. Эскиз</strong><span class="venue" data-en="Altai State Musical Theatre, Barnaul">Алтайский государственный музыкальный театр, Барнаул</span><time>2025</time></div><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg></li>
+<li><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg><div><span class="rank" data-en="Finalist">Финалист</span><strong data-en="Alexander Petrov’s Lab">Лаборатория А. Петрова</strong><span class="venue" data-en="St Petersburg">Санкт-Петербург</span><time>2025</time></div><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg></li>
+<li><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg><div><span class="rank" data-en="Finalist">Финалист</span><strong data-en="Your Chance">Твой шанс</strong><span class="venue" data-en="GITIS, after Daniil Kharms">ГИТИС, по Д. Хармсу</span><time>2025</time></div><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg></li>
+<li><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg><div><span class="rank" data-en="Semifinalist">Полуфиналист</span><strong data-en="Opera Call">Opera Call</strong><span class="venue" data-en="Zaryadye Hall">Зарядье</span><time>2024</time></div><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg></li>
+</ul></aside>
 <section id="work"><h2 data-en="Selected work">Постановки</h2>
 <div class="works" id="productions"></div>
 </section>
@@ -176,10 +267,11 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 <button aria-pressed="false" aria-label="В кресле / Seated"><img data-img="chair.jpg" alt="" loading="lazy"></button>
 <button aria-pressed="false" aria-label="В плаще / Trench coat"><img data-img="coat.jpg" alt="" loading="lazy"></button></figcaption></figure>
 <div><h2 data-en="About">Обо мне</h2>
-<p class="lead" data-en="I’m Grigory Yakushev, a music theatre director. I stage operas and musicals and write singable Russian translations of librettos.">Я Григорий Якушев, режиссёр музыкального театра. Ставлю оперы и мюзиклы, перевожу либретто на русский язык, сохраняя ритм вокальных партий.</p>
+<p class="lead" data-en="I’m Grigory Yakushev. I direct opera, drama and musicals and write singable Russian translations of librettos.">Я Григорий Якушев, режиссёр оперы и драмы. Ставлю оперы и мюзиклы, перевожу либретто на русский язык, сохраняя ритм вокальных партий.</p>
 <p data-en="I studied piano for nine years and earned a degree in multimedia design in St Petersburg. I worked as a designer and art director for ten years. In 2021 I joined Georgy Isaakyan’s music theatre directing studio at GITIS.">Девять лет учился игре на фортепиано, затем изучал мультимедийный дизайн в Петербурге. Десять лет работал дизайнером и арт-директором. В 2021 году поступил в ГИТИС, в мастерскую режиссуры музыкального театра Георгия Исаакяна.</p>
-<dl><dt>2026</dt><dd data-en="Presented an excerpt from Poor Erast at the “Word. Stage. Sirius” Theater Festival.">Показал отрывок из «Бедного Эраста» на театральном фестивале «Слово. Сцена. Сириус».</dd><dt>2025</dt><dd data-en="Alexander Petrov’s workshop at the Seeing Music festival. Theatre. Music. Sketch workshop at the Altai Musical Theatre in Barnaul. Finalist in the Small Form competition.">Лаборатория Александра Петрова на фестивале «Видеть музыку». Лаборатория «Театр. Музыка. Эскиз» Алтайского музыкального театра в Барнауле. Финалист конкурса «Малая форма».</dd>
-<dt>2023</dt><dd data-en="Assistant to director Dmitry Otyakovsky on Rachmaninoff’s Francesca da Rimini at Zaryadye Hall. Participant in the #OperaCall directing workshop.">Ассистент режиссёра Дмитрия Отяковского на постановке оперы Сергея Рахманинова «Франческа да Римини» в «Зарядье». Участник режиссёрской лаборатории #OperaCall.</dd></dl>
+<dl><dt>2026</dt><dd data-en="Presented an excerpt from Poor Erast as a lab finalist at the “Word. Stage. Sirius” Theater Festival.">В финале лаборатории показал отрывок из «Бедного Эраста» на театральном фестивале «Слово. Сцена. Сириус».</dd><dt>2025</dt><dd data-en="Finalist in three labs — Alexander Petrov’s at the Seeing Music festival, Theatre. Music. Sketch in Barnaul, and Your Chance at GITIS, devoted to Daniil Kharms. Finalist in the Small Form competition.">Вышел в финал трёх лабораторий — Александра Петрова на фестивале «Видеть музыку», «Театр. Музыка. Эскиз» в Барнауле и «Твой шанс» по Даниилу Хармсу в ГИТИСе. Финалист конкурса «Малая форма».</dd>
+<dt>2024</dt><dd data-en="Semifinalist in the Opera Call directing lab at Zaryadye Hall.">Полуфиналист режиссёрской лаборатории Opera Call в «Зарядье».</dd>
+<dt>2023</dt><dd data-en="Assistant to director Dmitry Otyakovsky on Rachmaninoff’s Francesca da Rimini at Zaryadye Hall.">Ассистент режиссёра Дмитрия Отяковского на постановке оперы Сергея Рахманинова «Франческа да Римини» в «Зарядье».</dd></dl>
 </div>
 </section>
 </main>
@@ -260,8 +352,8 @@ function showRecords(){
 function language(forced){
  lang=typeof forced==='number'?forced:Number(new URLSearchParams(location.search).get('lang')==='en');
  document.documentElement.lang=t('ru','en');
- document.title=t('Григорий Якушев — режиссёр музыкального театра','Grigory Yakushev — Music Theatre Director');
- $('meta[name=description]').content=t('Григорий Якушев, режиссёр музыкального театра. Постановки, фотографии и архив видеозаписей.','Grigory Yakushev, music theatre director. Productions, photographs and a video archive.');
+ document.title=t('Григорий Якушев — режиссёр оперы и драмы','Grigory Yakushev — Opera and Drama Director');
+ $('meta[name=description]').content=t('Григорий Якушев, режиссёр оперы и драмы. Постановки, фотографии и архив видеозаписей.','Grigory Yakushev, opera and drama director. Productions, photographs and a video archive.');
  all('[data-en]').forEach(x=>{x.dataset.ru??=x.textContent;x.textContent=lang?x.dataset.en:x.dataset.ru});
  all('.languages button').forEach((b,i)=>b.setAttribute('aria-pressed',i===lang));
  $('#productions').innerHTML=projects.map((p,i)=>'<button class="work" aria-haspopup="dialog">'+cover(i)+'<h3>'+p[0][lang]+'</h3><p>'+p[1][lang]+'</p></button>').join('');
