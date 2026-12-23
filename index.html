@@ -236,6 +236,11 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
  .playbills a:first-child img{aspect-ratio:auto}
  .second-title{margin-top:-.15em}
 }
+
+.project-credit{max-width:60ch;color:#e8e5e2;font-size:clamp(1rem,1.22vw,1.25rem);line-height:1.42;letter-spacing:-.012em;text-wrap:pretty}
+.work .project-credit{margin-top:.65em}
+article .project-credit{margin-bottom:1.25em}
+article .second-title:has(+.project-credit){margin-bottom:.72em}
 </style>
 
 </head>
@@ -334,7 +339,7 @@ function spring(){
  'Drawing on six operas by Nikolai Rimsky-Korsakov, the production weaves familiar characters and musical fragments into a single, original story. The Snow Maiden, the Swan Princess, and the young heroine of May Night become different incarnations of the same girl. The enchanted kingdoms of Russian folklore give way to a bedroom, a snowy street, and a school classroom.')
  ];
  const credits=[
- [t('Идея, инсценировка, режиссура и сценография','Concept, adaptation, direction and set design'),t('Григорий Якушев','Grigory Yakushev')],
+ [t('Режиссёр, автор идеи и редактор сквозного либретто','Director, original concept and libretto editor'),t('Григорий Якушев','Grigory Yakushev')],
  [t('Музыка','Music'),t('Николай Римский-Корсаков','Nikolai Rimsky-Korsakov')],
  [t('Концертмейстер','Piano'),t('Ольга Гаврилова','Olga Gavrilova')],
  [t('Она','She'),t('Олеся Якушева · колоратурное сопрано','Olesya Yakusheva · coloratura soprano'),t('Царевна, Снегурочка, Панночка, Царевна-Лебедь','The Princess, the Snow Maiden, Pannochka, the Swan Princess')],
@@ -383,7 +388,7 @@ function spring(){
 
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const projects=[
-[['Бедный Эраст','Poor Erast'],['Трагикомедия по Карамзину · Сириус, 2026','A Tragicomedy After Karamzin · Sirius, 2026'],['Эраст состарился. Лиза — нет.','Erast has grown old. Liza hasn’t.'],'hands.jpg'],
+[['Бедный Эраст','Poor Erast'],['Трагикомедия · Сириус, 2026','Tragicomedy · Sirius, 2026'],['Эраст состарился. Лиза — нет.','Erast has grown old. Liza hasn’t.'],'hands.jpg'],
 [['Сладкая ягода','Sweet Berry'],['Сценический отрывок','Stage excerpt'],['Режиссёр — Григорий Якушев','Directed by Grigory Yakushev'],''],
 [['Дары весны','The Gifts of Spring'],['Оперная сказка · Дом Скрябина, 2025','An operatic fairy tale · Scriabin House, 2025'],['Родители знают, что у их дочери музыкальный дар. Именно это их и тревожит.','Her parents know she has a gift for music. That’s exactly what worries them.'],'spring-07.jpg','d/bwddJoK-AOu1qg'],
 [['К нам едет режиссёр','A Director Is Coming to Town'],['ГИТИС · 2025','GITIS · 2025'],['Выпускной спектакль мастерской Георгия Исаакяна. Григорий Якушев — соавтор и сорежиссёр спектакля.','Graduation production by Georgy Isaakyan’s studio at GITIS. Co-written and co-directed by Grigory Yakushev.'],'director.jpg','i/iisCquZLkpkt4g']
@@ -421,6 +426,19 @@ all('[data-img]').forEach(x=>x.src=asset(x.dataset.img));
 const mediaFor=n=>n.startsWith('spring-')?n:asset(n);
 let album=photos;
 const disk='https://disk.yandex.ru/';
+function projectCredit(i){
+ const name=t('Григорий Якушев','Grigory Yakushev');
+ let role;
+ if(i===0)role=t(
+  'режиссёр и автор инсценировки по повести Николая Карамзина «Бедная Лиза»',
+  'director and author of the stage adaptation of Nikolai Karamzin’s novella <i>Poor Liza</i>'
+ );
+ if(i===2)role=t(
+  'режиссёр, автор идеи и редактор сквозного либретто',
+  'director, creator of the original concept and editor of the libretto linking all six operas'
+ );
+ return role?'<div class="project-credit">'+name+' — '+role+'</div>':'';
+}
 function cover(i){
  const p=projects[i];return '<div class="cover '+(i===1?'blank':i===3?'poster':i===2?'spring-cover':'')+'">'+(p[3]?'<img loading="lazy" src="'+mediaFor(p[3])+'" alt="'+p[0][lang]+'">':'')+'</div>';
 }
@@ -432,7 +450,7 @@ function erast(){
  const team=[
  [t('Лиза','Liza'),t('Дарья Дубова','Daria Dubova'),t('Театральный институт имени Бориса Щукина, мастерская Павла Любимцева, выпуск 2025 года','Boris Shchukin Theatre Institute, Class of 2025. Trained under Pavel Lyubimtsev.')],
  [t('Эраст','Erast'),t('Ярослав Ляленко','Yaroslav Lyalenko'),t('ГИТИС, мастерская Дмитрия Крымова и Евгения Каменьковича, выпуск 2023 года','Russian Institute of Theatre Arts (GITIS), Class of 2023. Trained under Dmitry Krymov and Evgeny Kamenkovich.')],
- [t('Режиссура, инсценировка и звуковое оформление','Direction, Stage Adaptation & Sound Design'),t('Григорий Якушев','Grigory Yakushev')],
+ [t('Режиссёр, автор инсценировки и звукового оформления','Director, stage adapter and sound designer'),t('Григорий Якушев','Grigory Yakushev')],
  [t('Музыка и аранжировка','Original Music & Musical Arrangement'),t('Иван Эпштейн','Ivan Epstein')]];
  return '<div class="erast"><div class="actions"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5qjtkCovw8I">'+t('Смотреть на YouTube','Watch on YouTube')+' · 13:54</a><button id="openGallery">'+t('Галерея','Gallery')+' (11)</button></div><small>'+t('На русском языке','Performed in Russian')+'</small>'+[intro,line,question,info].map(a=>'<p>'+a+'</p>').join('')+'<div class="strip">'+photos.map((n,k)=>'<button aria-label="'+t('Открыть кадр ','Open photo ')+(k+1)+'"><img loading="lazy" src="'+asset(n)+'" alt=""></button>').join('')+'</div><dl>'+team.map(([a,b,c])=>'<dt>'+a+'</dt><dd>'+b+(c?'<small>'+c+'</small>':'')+'</dd>').join('')+'</dl><p>'+t('В спектакле звучит новая аранжировка романса «Сизый голубочек». Музыка Фёдора Дубянского, слова Ивана Дмитриева.','Featuring a new arrangement of the Russian romance “The Little Gray Dove” (Сизый голубочек). Music by Fyodor Dubyansky. Lyrics by Ivan Dmitriev.')+'</p></div>'
 }
@@ -441,7 +459,7 @@ function showProject(i){
  const p=projects[i];
  const subtitle=i===2?'<div class="second-title">'+springSubtitle()+'</div>':'';
  const body=i===0?erast():i===2?spring():p[4]?'<a href="'+disk+p[4]+'" target="_blank" rel="noopener">'+t('Смотреть запись','Watch recording')+'</a>':'';
- $('article').innerHTML=cover(i)+'<div class="text"><small>'+p[1][lang]+'</small><h3 id="projectTitle">'+p[0][lang]+'</h3>'+subtitle+'<p>'+p[2][lang]+'</p>'+body+'</div>';
+ $('article').innerHTML=cover(i)+'<div class="text"><small>'+p[1][lang]+'</small><h3 id="projectTitle">'+p[0][lang]+'</h3>'+subtitle+projectCredit(i)+'<p>'+p[2][lang]+'</p>'+body+'</div>';
  detail.setAttribute('aria-labelledby','projectTitle');
  if(!detail.open)detail.showModal();
  detail.scrollTop=0;
@@ -474,7 +492,7 @@ function language(forced){
  $('meta[name=description]').content=t('Григорий Якушев, режиссёр оперы и драмы. Постановки, фотографии и архив видеозаписей.','Grigory Yakushev, opera and drama director. Productions, photographs and a video archive.');
  all('[data-en]').forEach(x=>{x.dataset.ru??=x.textContent;x.textContent=lang?x.dataset.en:x.dataset.ru});
  all('.languages button').forEach((b,i)=>b.setAttribute('aria-pressed',i===lang));
- $('#productions').innerHTML=projects.map((p,i)=>'<button class="work" aria-haspopup="dialog">'+cover(i)+'<h3>'+p[0][lang]+'</h3><p>'+p[1][lang]+'</p></button>').join('');
+ $('#productions').innerHTML=projects.map((p,i)=>'<button class="work" aria-haspopup="dialog">'+cover(i)+'<h3>'+p[0][lang]+'</h3><p>'+p[1][lang]+'</p>'+projectCredit(i)+'</button>').join('');
  all('.work').forEach((b,i)=>b.onclick=()=>showProject(i));
  $('.filters').innerHTML=types.map(a=>'<button>'+a[lang]+'</button>').join('');
  all('.filters button').forEach((b,i)=>b.onclick=()=>{genre=i;showRecords()});
