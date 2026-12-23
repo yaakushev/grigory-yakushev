@@ -155,16 +155,20 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 .prizes{display:flex;justify-content:space-between;align-items:stretch;gap:1.25vw;margin:0 auto;padding:0 3.2vw;list-style:none;min-height:calc(var(--honours-height) - 2px);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#9696a5 #0b0b13;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
 .prizes:focus-visible{outline:1px solid #aaa;outline-offset:-2px}
 .prizes li{flex:1 0 0;display:grid;place-items:center;position:relative;text-align:center;padding:1.2rem 0;scroll-snap-align:center;min-width:0}
-.prizes li>div{width:76%;display:flex;flex-direction:column;align-items:center;line-height:1.14;gap:5px}
+/* Keep the title and year baselines independent of venue length. */
+.prizes li>div{width:76%;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;gap:clamp(5px,.43vw,9px)}
 .bough{position:absolute;width:18%;max-height:85%;color:#ded9cc;left:0;pointer-events:none}
 .bough:last-child{left:auto;right:0;transform:scaleX(-1)}
-.rank{font-size:clamp(.76rem,.92vw,1.25rem);letter-spacing:.12em;text-transform:uppercase;font-weight:500;line-height:1.24}
-.prizes strong{font:400 clamp(1.16rem,1.57vw,2.1rem)/1.01 var(--serif);letter-spacing:-.03em;text-wrap:balance;max-width:95%}
-.venue{font-size:clamp(.8rem,.97vw,1.35rem);line-height:1.16;max-width:89%;text-wrap:balance;letter-spacing:-.01em;color:#cccbd3}
-.prizes time{font:italic clamp(1.03rem,1.35vw,1.75rem)/1 var(--serif)}
+.rank{font-size:clamp(.6875rem,.81vw,1.05rem);letter-spacing:.11em;text-transform:uppercase;font-weight:500;line-height:1.2}
+.prizes strong{font:400 clamp(.95rem,1.28vw,1.75rem)/1.12 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.venue{font-size:clamp(.72rem,.9vw,1.125rem);line-height:1.22;min-height:2.44em;display:grid;align-content:center;text-wrap:balance;letter-spacing:-.014em;color:#cccbd3}
+.prizes time{font:italic clamp(.94rem,1.2vw,1.5rem)/1.05 var(--serif)}
 @media(max-width:1199px){
 .prizes{gap:20px;padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
-.prizes li{flex:1 0 235px}
+.prizes li{flex:1 0 242px}
+.prizes strong{font-size:1.0625rem}
+.venue{font-size:.8rem}
+.prizes time{font-size:1rem}
 }
 @media(min-width:761px) and (max-aspect-ratio:6/5) {
 .hero{min-height:670px;max-height:116vw}.intro{top:24%}.intro h1{font-size:8.8vw}
@@ -184,7 +188,7 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 .hero .scenes img:nth-child(2){height:58%;object-position:35% center}
 .hero .scenes img:nth-child(3){object-position:55% 50%}
 .hero .scenes img:nth-child(4){object-position:32% center}
-.prizes li{flex:0 0 min(68vw,258px);padding:16px 0}
+.prizes li{flex:0 0 clamp(242px,68vw,258px);padding:16px 0}
 .prizes{gap:22px}
 .hero .gallerybar{bottom:22px}
 }
