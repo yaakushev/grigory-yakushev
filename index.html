@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#16131c"><meta name="description" content="Григорий Якушев, режиссёр оперы и драмы. Постановки, фотографии и архив видеозаписей.">
+<meta name="theme-color" content="#16131c"><meta name="description" content="Григорий Якушев, режиссёр оперы и драмы. Постановки, фотографии и режиссёрские отрывки 2022–2024 годов.">
 <title>Григорий Якушев — режиссёр оперы и драмы</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2Y3ZjVmMCIgZD0iTTEgNGgzM3YxMGgtMUMzMiA3IDMwIDYgMjQgNmgtMTF2MzBxMCA2IDYgNnYxSDF2LTFxNiAwIDYtNlYxMXEwLTYtNi02em02MSAwdjFxLTYgMC02IDZ2MjVxMCA2IDYgNnYxSDQ0di0xcTYgMCA2LTZWMjVoLTVjLTQgMC01IDQtOSAxMHMtNiA4LTE0IDh2LTFjNC0xIDYtNSA5LTEwczUtNyA5LThjLTYtMS0xMS00LTExLTEwQzI5IDggMzUgNCA0NCA0ek01MCA2aC02cS05IDAtOSA4LjVjMCA2LjUgNCA4LjUgMTAgOC41aDV6Ii8+PC9zdmc+Cg=="><style>:root{--pad:5vw;--paper:#f3f1ed;--ink:#131215;--line:#ffffff42;--serif:'Times New Roman',Times,'Liberation Serif',serif;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:0}
 *{box-sizing:border-box}
@@ -245,6 +245,17 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 .work .project-credit{margin-top:.65em}
 article .project-credit{margin-bottom:1.25em}
 article .second-title:has(+.project-credit){margin-bottom:.72em}
+
+#archive .sectionhead{display:grid;gap:1.2rem}
+#archive h2{font-size:min(6.5vw,10rem);line-height:1.04}
+#archive h2 em{white-space:nowrap;font-size:.73em;letter-spacing:-.04em}
+#archive .sectionhead p{font-size:clamp(1rem,1.35vw,1.6rem);color:#4d4a51}
+@media(max-width:760px){
+ #archive h2{font-size:11.5vw;line-height:1.02}
+ #archive .sectionhead{gap:.95rem}
+ #archive .sectionhead p{text-wrap:balance}
+ .topbar.open nav a{white-space:normal;line-height:1.06}
+}
 </style>
 
 </head>
@@ -256,7 +267,7 @@ article .second-title:has(+.project-credit){margin-bottom:.72em}
 </div>
 <div class="topbar">
 <a class="mark" href="#top" aria-label="Григорий Якушев / Grigory Yakushev"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbD0iI2Y3ZjVmMCIgZD0iTTEgNGgzM3YxMGgtMUMzMiA3IDMwIDYgMjQgNmgtMTF2MzBxMCA2IDYgNnYxSDF2LTFxNiAwIDYtNlYxMXEwLTYtNi02em02MSAwdjFxLTYgMC02IDZ2MjVxMCA2IDYgNnYxSDQ0di0xcTYgMCA2LTZWMjVoLTVjLTQgMC01IDQtOSAxMHMtNiA4LTE0IDh2LTFjNC0xIDYtNSA5LTEwczUtNyA5LThjLTYtMS0xMS00LTExLTEwQzI5IDggMzUgNCA0NCA0ek01MCA2aC02cS05IDAtOSA4LjVjMCA2LjUgNCA4LjUgMTAgOC41aDV6Ii8+PC9zdmc+Cg==" alt=""></a>
-<nav id="menu"><a href="#work" data-en="Productions">Постановки</a><a href="#archive" data-en="Archive">Архив</a><a href="#about" data-en="About">Обо мне</a><a href="#contact" data-en="Contact">Контакты</a></nav>
+<nav id="menu"><a href="#work" data-en="Productions">Постановки</a><a href="#archive" data-en="Scenes I Directed">Режиссёрские отрывки</a><a href="#about" data-en="About">Обо мне</a><a href="#contact" data-en="Contact">Контакты</a></nav>
 <div class="languages"><button lang="ru" aria-pressed="true">RU</button><span>/</span><button lang="en" aria-pressed="false">EN</button></div>
 <button class="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="Меню / Menu"><i></i><i></i></button>
 </div>
@@ -327,7 +338,7 @@ article .second-title:has(+.project-credit){margin-bottom:.72em}
 <section id="work"><h2 data-en="Selected work">Постановки</h2>
 <div class="works" id="productions"></div>
 </section>
-<section id="archive" class="light"><div class="sectionhead"><h2 data-en="Archive">Архив</h2><p data-en="Scenes from student productions, 2022–2024">Учебные отрывки, 2022–2024</p></div>
+<section id="archive" class="light"><div class="sectionhead"><h2><span data-en="Scenes I Directed">Режиссёрские отрывки</span> <em>2022–2024</em></h2><p data-en="During my second and third years at GITIS">Во время учёбы на 2-м и 3-м курсах ГИТИСа</p></div>
 <div class="filters"></div><div class="records"></div></section>
 <section id="about">
 <figure class="portraits"><button class="mainPhoto" aria-label="Следующий портрет / Next portrait"><img data-img="portrait.jpg" loading="lazy" alt="Григорий Якушев / Grigory Yakushev"></button>
@@ -412,9 +423,9 @@ function spring(){
 
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const projects=[
-[['Бедный Эраст','Poor Erast'],['Трагикомедия · Сочи, КЗ «Сириус», 2026','Tragicomedy · Sochi, Sirius Concert Hall, 2026'],['Эраст состарился. Лиза — нет.','Erast has grown old. Liza hasn’t.'],'hands.jpg'],
-[['Сладкая ягода','Sweet Berry'],['Сценический отрывок · Барнаул, сентябрь 2025','Stage excerpt · Barnaul, September 2025'],['Лаборатория «Театр. Музыка. Эскиз»','Theatre. Music. Sketch Lab'],'berry-03.webp'],
-[['Дары весны','The Gifts of Spring'],['Оперная сказка · Дом Скрябина, Москва, 2025','An operatic fairy tale · Scriabin House, Moscow, 2025'],['Родители знают, что у их дочери музыкальный дар. Именно это их и тревожит.','Her parents know she has a gift for music. That’s exactly what worries them.'],'spring-07.jpg','d/bwddJoK-AOu1qg'],
+[['Бедный Эраст','Poor Erast'],['Трагикомедия по повести Н. Карамзина «Бедная Лиза»<br>Сочи, КЗ «Сириус», 2026','A tragicomedy based on Nikolai Karamzin’s novella <i>Poor Liza</i><br>Sochi, Sirius Concert Hall, 2026'],['Эраст состарился. Лиза — нет.','Erast has grown old. Liza hasn’t.'],'hands.jpg'],
+[['Сладкая ягода','Sweet Berry'],['Сценический отрывок по В. Шукшину<br>Барнаул, сентябрь 2025','A stage excerpt based on the work of Vasily Shukshin<br>Barnaul, September 2025'],['Лаборатория «Театр. Музыка. Эскиз»','Theatre. Music. Sketch Lab'],'berry-03.webp'],
+[['Дары весны','The Gifts of Spring'],['Оперная сказка из 6 опер Н. Римского-Корсакова<br>Дом Скрябина, Москва, 2025','An operatic fairy tale drawn from six operas by Nikolai Rimsky-Korsakov<br>Scriabin House, Moscow, 2025'],['Родители знают, что у их дочери музыкальный дар. Именно это их и тревожит.','Her parents know she has a gift for music. That’s exactly what worries them.'],'spring-07.jpg','d/bwddJoK-AOu1qg'],
 [['К нам едет режиссёр','A Director Is Coming to Town'],['ГИТИС · 2025','GITIS · 2025'],['Выпускной спектакль мастерской Георгия Исаакяна.','Graduation production by Georgy Isaakyan’s studio at GITIS.'],'director.jpg','i/iisCquZLkpkt4g']
 ];
 const types=[['Все','All'],['Опера','Opera'],['Оперетта','Operetta'],['Мюзикл','Musical'],['Драма','Drama']];
@@ -452,7 +463,7 @@ let album=photos;
 const disk='https://disk.yandex.ru/';
 function projectCredit(i){
  const roles=[
-  t('Режиссёр и автор инсценировки по повести Николая Карамзина «Бедная Лиза»','Director and stage adapter of Nikolai Karamzin’s novella <i>Poor Liza</i>'),
+  t('Режиссёр и автор инсценировки','Director and stage adapter'),
   t('Режиссёр','Director'),
   t('Режиссёр, продюсер, автор идеи и редактор сквозного либретто','Director, producer, creator of the original concept and editor of the libretto linking all six operas'),
   t('Автор идеи и сорежиссёр','Creator of the original concept and co-director')
@@ -535,7 +546,7 @@ function language(forced){
  lang=typeof forced==='number'?forced:Number(new URLSearchParams(location.search).get('lang')==='en');
  document.documentElement.lang=t('ru','en');
  document.title=t('Григорий Якушев — режиссёр оперы и драмы','Grigory Yakushev — Opera and Drama Director');
- $('meta[name=description]').content=t('Григорий Якушев, режиссёр оперы и драмы. Постановки, фотографии и архив видеозаписей.','Grigory Yakushev, opera and drama director. Productions, photographs and a video archive.');
+ $('meta[name=description]').content=t('Григорий Якушев, режиссёр оперы и драмы. Постановки, фотографии и режиссёрские отрывки 2022–2024 годов.','Grigory Yakushev, opera and drama director. Productions, photographs and scenes directed at GITIS from 2022 to 2024.');
  all('[data-en]').forEach(x=>{x.dataset.ru??=x.textContent;x.textContent=lang?x.dataset.en:x.dataset.ru});
  all('.languages button').forEach((b,i)=>b.setAttribute('aria-pressed',i===lang));
  $('#productions').innerHTML=projects.map((p,i)=>'<button class="work" aria-haspopup="dialog">'+cover(i)+'<h3>'+p[0][lang]+'</h3><p>'+p[1][lang]+'</p>'+projectCredit(i)+'</button>').join('');
