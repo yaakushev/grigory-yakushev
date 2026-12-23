@@ -138,8 +138,8 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 @media(min-width:761px) and (max-aspect-ratio:6/5){.intro{top:26%}.scenes img:nth-child(n){height:72%;mask-image:linear-gradient(transparent,black 21%);object-position:55% center}.scenes img:nth-child(2){height:64%;object-position:28% center;mask-image:linear-gradient(transparent,black 11%)}}
 @media(min-aspect-ratio:21/10) and (min-width:1100px){.scenes img:nth-child(n){object-position:50% 25%}}
 
-/* Director introduction and festival laurels */
-:root{--honours-height:clamp(170px,13.7vw,240px)}
+/* Director introduction and honours */
+:root{--honours-height:clamp(154px,14.2vw,264px)}
 .hero{height:calc(100svh - var(--honours-height));min-height:510px}
 .hero .scenes img{object-position:49% 22%}
 .hero .scenes img:nth-child(2),.hero .scenes img:nth-child(4){object-position:33% 15%}
@@ -152,23 +152,32 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 .school{font-size:clamp(1.05rem,1.49vw,2rem);line-height:1.46;letter-spacing:-.017em;color:#e0e0e7;margin-top:clamp(1.45rem,3.8vh,3rem)}
 .hero .gallerybar{bottom:clamp(23px,3.7vh,65px)}
 .honours{background:#0b0b13;color:#edeae4;border-block:1px solid #ffffff20}
-.prizes{display:flex;justify-content:space-between;align-items:stretch;gap:1.25vw;margin:0 auto;padding:0 3.2vw;list-style:none;min-height:calc(var(--honours-height) - 2px);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#9696a5 #0b0b13;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.prizes{
+ --gap:3.75vw;
+ display:grid;grid-template-columns:1.04fr 1.11fr 1fr .93fr .92fr;gap:var(--gap);
+ align-content:center;min-height:calc(var(--honours-height) - 2px);
+ margin:0;padding:1.25rem 3.1vw;list-style:none;overflow-x:auto;
+ scrollbar-width:thin;scrollbar-color:#9696a5 #0b0b13;overscroll-behavior-x:contain
+}
 .prizes:focus-visible{outline:1px solid #aaa;outline-offset:-2px}
-.prizes li{flex:1 0 0;display:grid;place-items:center;position:relative;text-align:center;padding:1.2rem 0;scroll-snap-align:center;min-width:0}
-/* Keep the title and year baselines independent of venue length. */
-.prizes li>div{width:76%;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;gap:clamp(5px,.43vw,9px)}
-.bough{position:absolute;width:18%;max-height:85%;color:#ded9cc;left:0;pointer-events:none}
-.bough:last-child{left:auto;right:0;transform:scaleX(-1)}
-.rank{font-size:clamp(.6875rem,.81vw,1.05rem);letter-spacing:.11em;text-transform:uppercase;font-weight:500;line-height:1.2}
-.prizes strong{font:400 clamp(.95rem,1.28vw,1.75rem)/1.12 var(--serif);letter-spacing:-.025em;text-wrap:balance}
-.venue{font-size:clamp(.72rem,.9vw,1.125rem);line-height:1.22;min-height:2.44em;display:grid;align-content:center;text-wrap:balance;letter-spacing:-.014em;color:#cccbd3}
-.prizes time{font:italic clamp(.94rem,1.2vw,1.5rem)/1.05 var(--serif)}
-@media(max-width:1199px){
-.prizes{gap:20px;padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
-.prizes li{flex:1 0 242px}
-.prizes strong{font-size:1.0625rem}
-.venue{font-size:.8rem}
-.prizes time{font-size:1rem}
+.prizes li{
+ min-width:0;position:relative;text-align:left;display:grid;
+ grid-template-rows:auto 1fr auto;row-gap:clamp(9px,1vw,20px);padding:.25rem 0
+}
+.prizes li+li::before{content:"";position:absolute;inset:0 auto 0 calc(var(--gap)/-2);width:1px;background:#ffffff45}
+.prizes .result{display:flex;align-items:center;font-size:clamp(.85rem,1.31vw,1.55rem);line-height:1.2;color:#dedde3}
+.prizes time{border-left:1px solid currentColor;padding-left:.57em;margin-left:.57em;line-height:1}
+.prizes strong{font:400 clamp(1.5rem,2.44vw,2.95rem)/1.06 var(--serif);letter-spacing:-.018em;white-space:pre-line}
+.prizes .venue{font-size:clamp(.78rem,1.18vw,1.42rem);line-height:1.25;letter-spacing:-.012em;color:#cccbd3}
+@media(max-width:1099px){
+ .prizes{
+  --gap:2.5rem;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:13.6rem;
+  padding-inline:var(--pad);scroll-padding-inline:var(--pad);scroll-snap-type:x mandatory
+ }
+ .prizes li{scroll-snap-align:start}
+ .prizes .result{font-size:.92rem}
+ .prizes strong{font-size:1.75rem}
+ .prizes .venue{font-size:.875rem}
 }
 @media(min-width:761px) and (max-aspect-ratio:6/5) {
 .hero{min-height:670px;max-height:116vw}.intro{top:24%}.intro h1{font-size:8.8vw}
@@ -178,7 +187,7 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 }
 @media(max-width:760px){
 :root{--honours-height:158px}
-.hero{min-height:610px;height:calc(100svh - 135px)}
+.hero{min-height:610px;height:calc(100svh - var(--honours-height))}
 .intro{top:clamp(82px,12.5%,165px);transform:none}
 .intro h1{font-size:min(11.45vw,7.3svh);line-height:1.06}
 .field{font-size:clamp(.77rem,3.1vw,.92rem);gap:.8em;margin-top:12px;letter-spacing:.1em}
@@ -188,8 +197,6 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 .hero .scenes img:nth-child(2){height:58%;object-position:35% center}
 .hero .scenes img:nth-child(3){object-position:55% 50%}
 .hero .scenes img:nth-child(4){object-position:32% center}
-.prizes li{flex:0 0 clamp(242px,68vw,258px);padding:16px 0}
-.prizes{gap:22px}
 .hero .gallerybar{bottom:22px}
 }
 @media(max-height:500px) and (orientation:landscape){
@@ -259,37 +266,35 @@ footer,.topbar.open nav,.topbar.open:before{background:#0d0e23}
 </div></div>
 </header>
 <main>
-<aside class="honours" aria-label="Лаборатории / Theatre labs"><svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
-<path id="blade" d="M0 0C-3-5-3.8-11 0-19C.6-15 5-10 0 0Z"/>
-<g id="branch" fill="currentColor">
-<path d="M41 128 Q-9 68 35 10" fill="none" stroke="currentColor" stroke-width="1.15"/>
-<use href="#blade" transform="translate(37.06 123.08) rotate(-73.27) scale(1.05)"/>
-<use href="#blade" transform="translate(33.94 118.89) rotate(-0.21) scale(1.04)"/>
-<use href="#blade" transform="translate(29.21 111.84) rotate(-66.91) scale(1.02)"/>
-<use href="#blade" transform="translate(26.72 107.66) rotate(4.95) scale(1.01)"/>
-<use href="#blade" transform="translate(23.03 100.62) rotate(-59.73) scale(0.98)"/>
-<use href="#blade" transform="translate(21.15 96.46) rotate(10.94) scale(0.97)"/>
-<use href="#blade" transform="translate(18.51 89.45) rotate(-51.72) scale(0.95)"/>
-<use href="#blade" transform="translate(17.25 85.30) rotate(17.72) scale(0.93)"/>
-<use href="#blade" transform="translate(15.65 78.31) rotate(-43.01) scale(0.91)"/>
-<use href="#blade" transform="translate(15.00 74.17) rotate(25.14) scale(0.90)"/>
-<use href="#blade" transform="translate(14.45 67.20) rotate(-33.82) scale(0.88)"/>
-<use href="#blade" transform="translate(14.42 63.08) rotate(32.92) scale(0.86)"/>
-<use href="#blade" transform="translate(14.91 56.13) rotate(-24.49) scale(0.84)"/>
-<use href="#blade" transform="translate(15.50 52.02) rotate(40.70) scale(0.83)"/>
-<use href="#blade" transform="translate(17.03 45.10) rotate(-15.40) scale(0.80)"/>
-<use href="#blade" transform="translate(18.24 41.00) rotate(48.11) scale(0.79)"/>
-<use href="#blade" transform="translate(20.81 34.10) rotate(-6.87) scale(0.77)"/>
-<use href="#blade" transform="translate(22.64 30.01) rotate(54.88) scale(0.76)"/>
-<use href="#blade" transform="translate(26.26 23.13) rotate(0.92) scale(0.73)"/>
-<use href="#blade" transform="translate(28.71 19.06) rotate(60.86) scale(0.72)"/>
-<use href="#blade" transform="translate(30 17) rotate(34) scale(.8 .95)"/></g></defs></svg><ul class="prizes" tabindex="0">
-<li><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg><div><span class="rank" data-en="Finalist">Финалист</span><strong data-en="Word. Stage. Sirius">Слово. Сцена. Сириус</strong><span class="venue" data-en="Theatre lab">Театральная лаборатория</span><time>2026</time></div><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg></li>
-<li><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg><div><span class="rank" data-en="Finalist">Финалист</span><strong data-en="Theatre. Music. Sketch">Театр. Музыка. Эскиз</strong><span class="venue" data-en="Altai State Musical Theatre, Barnaul">Алтайский государственный музыкальный театр, Барнаул</span><time>2025</time></div><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg></li>
-<li><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg><div><span class="rank" data-en="Finalist">Финалист</span><strong data-en="Alexander Petrov’s Lab">Лаборатория А. Петрова</strong><span class="venue" data-en="St Petersburg">Санкт-Петербург</span><time>2025</time></div><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg></li>
-<li><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg><div><span class="rank" data-en="Finalist">Финалист</span><strong data-en="Small Form">Малая форма</strong><span class="venue" data-en="Competition">Конкурс</span><time>2025</time></div><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg></li>
-<li><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg><div><span class="rank" data-en="Semifinalist">Полуфиналист</span><strong data-en="Opera Call">Opera Call</strong><span class="venue" data-en="Zaryadye Hall">Зарядье</span><time>2024</time></div><svg class="bough" aria-hidden="true" viewBox="0 0 47 132"><use href="#branch"/></svg></li>
-</ul></aside>
+<aside class="honours" id="honours" aria-label="Лаборатории и конкурсы / Theatre labs and competitions">
+<ul class="prizes" tabindex="0">
+<li>
+  <div class="result"><span data-en="Finalist">Финалист</span><time>2026</time></div>
+  <strong data-en="Word. Stage.&#10;Sirius">Слово. Сцена.&#10;Сириус</strong>
+  <span class="venue" data-en="Theatre lab">Театральная лаборатория</span>
+</li>
+<li>
+  <div class="result"><span data-en="Finalist">Финалист</span><time>2025</time></div>
+  <strong data-en="Theatre. Music.&#10;Sketch">Театр. Музыка.&#10;Эскиз</strong>
+  <span class="venue" data-en="Altai Music Theatre, Barnaul">Алтайский музтеатр, Барнаул</span>
+</li>
+<li>
+  <div class="result"><span data-en="Finalist">Финалист</span><time>2025</time></div>
+  <strong data-en="Alexander&#10;Petrov’s Lab">Лаборатория&#10;А. Петрова</strong>
+  <span class="venue" data-en="St Petersburg">Санкт-Петербург</span>
+</li>
+<li>
+  <div class="result"><span data-en="Finalist">Финалист</span><time>2025</time></div>
+  <strong data-en="Small&#10;Form">Малая&#10;форма</strong>
+  <span class="venue" data-en="Competition">Конкурс</span>
+</li>
+<li>
+  <div class="result"><span data-en="Semifinalist">Полуфиналист</span><time>2024</time></div>
+  <strong data-en="Opera Call">Opera Call</strong>
+  <span class="venue" data-en="Zaryadye Hall">Зарядье</span>
+</li>
+</ul>
+</aside>
 <section id="work"><h2 data-en="Selected work">Постановки</h2>
 <div class="works" id="productions"></div>
 </section>
