@@ -557,7 +557,8 @@ function sweetBerry(){
   [t('Автор','Author','原著'),t('Василий Шукшин','Vasily Shukshin','瓦西里·舒克申')],
   [t('Композитор','Composer','作曲'),t('Евгений Птичкин','Yevgeny Ptichkin','叶夫根尼·普季奇金')],
   [t('В ролях','Cast','演员'),t('Студенты Алтайского колледжа искусств','Students of the Altai College of Arts','阿尔泰艺术学院学生')],
-  [t('Организатор','Organized by','主办方'),t('Алтайский государственный музыкальный театр','Altai State Musical Theatre','阿尔泰国立音乐剧院')]
+  [t('Организатор','Organized by','主办方'),t('Алтайский государственный музыкальный театр','Altai State Musical Theatre','阿尔泰国立音乐剧院')],
+  [t('Куратор лаборатории','Lab curator','戏剧实验室策展人'),t('Анна Валерьевна Чепинога','Anna Valeryevna Chepinoga','安娜·瓦列里耶芙娜·切皮诺加')]
  ];
  return `<div class="erast berry">
   <div class="actions"><button id="openGallery">${t('Фотографии','Photos','剧照')} (${berryPhotos.length})</button></div>
@@ -656,10 +657,11 @@ function erast(){
  [t('Лиза','Liza','丽莎'),t('Дарья Дубова','Daria Dubova','达里娅·杜博娃'),t('Театральный институт имени Бориса Щукина, мастерская Павла Любимцева, выпуск 2025 года','Boris Shchukin Theatre Institute, Class of 2025. Trained under Pavel Lyubimtsev.','2025年毕业于鲍里斯·舒金戏剧学院帕维尔·柳比姆采夫工作室。')],
  [t('Эраст','Erast','埃拉斯特'),t('Ярослав Ляленко','Yaroslav Lyalenko','雅罗斯拉夫·利亚连科'),t('ГИТИС, мастерская Дмитрия Крымова и Евгения Каменьковича, выпуск 2023 года','Russian Institute of Theatre Arts (GITIS), Class of 2023. Trained under Dmitry Krymov and Evgeny Kamenkovich.','2023年毕业于俄罗斯戏剧艺术学院德米特里·克雷莫夫与叶夫根尼·卡缅科维奇工作室。')],
  [t('Режиссёр, автор инсценировки и звукового оформления','Director, stage adapter and sound designer','导演、舞台改编及声音设计'),t('Григорий Якушев','Grigory Yakushev','格里戈里·雅库舍夫')],
- [t('Музыка и аранжировка','Original Music & Musical Arrangement','作曲及编曲'),t('Иван Эпштейн','Ivan Epstein','伊万·爱泼斯坦')]];
+ [t('Музыка и аранжировка','Original Music & Musical Arrangement','作曲及编曲'),t('Иван Эпштейн','Ivan Epstein','伊万·爱泼斯坦')],
+ [t('Куратор лаборатории','Lab curator','戏剧实验室策展人'),t('Екатерина Геннадьевна Гранитова-Лавровская','Ekaterina Gennadyevna Granitova-Lavrovskaya','叶卡捷琳娜·根纳季耶芙娜·格拉尼托娃-拉夫罗夫斯卡娅')]];
  return '<div class="erast"><div class="actions"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=5qjtkCovw8I">'+t('Смотреть на YouTube','Watch on YouTube','在 YouTube 观看')+' · 13:54</a><button id="openGallery">'+t('Галерея','Gallery','剧照')+' (11)</button></div><small>'+t('На русском языке','Performed in Russian','俄语演出')+'</small>'+[intro,line,question,info].map(a=>'<p>'+a+'</p>').join('')+'<div class="strip">'+photos.map((n,k)=>'<button aria-label="'+t('Открыть кадр ','Open photo ','查看剧照 ')+(k+1)+'"><img loading="lazy" src="'+asset(n)+'" alt=""></button>').join('')+'</div><dl>'+team.map(([a,b,c])=>'<dt>'+a+'</dt><dd>'+b+(c?'<small>'+c+'</small>':'')+'</dd>').join('')+'</dl><p>'+t('В спектакле звучит новая аранжировка романса «Сизый голубочек». Музыка Фёдора Дубянского, слова Ивана Дмитриева.','Featuring a new arrangement of the Russian romance “The Little Gray Dove” (Сизый голубочек). Music by Fyodor Dubyansky. Lyrics by Ivan Dmitriev.','剧中采用了重新编曲的俄罗斯浪漫曲《小灰鸽》。费奥多尔·杜比扬斯基作曲，伊万·德米特里耶夫作词。')+'</p></div>'
 }
-const projectHashes=[null,'#sweet-berry','#gifts-of-spring','#director','#scarlet-sails','#francesca-da-rimini'];
+const projectHashes=['#poor-erast','#sweet-berry','#gifts-of-spring','#director','#scarlet-sails','#francesca-da-rimini'];
 function showProject(i){
  const p=projects[i];
  const subtitle=i===2?'<div class="second-title">'+springSubtitle()+'</div>':'';
@@ -683,7 +685,7 @@ detail.addEventListener('close',()=>{
 function syncProject(){
  const index=projectHashes.indexOf(location.hash);
  if(zoom.open)zoom.close();
- if(index>0)showProject(index);
+ if(index>=0)showProject(index);
  else if(detail.open)detail.close();
 }
 window.onhashchange=syncProject;
